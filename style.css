@@ -1,0 +1,324 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0fbfc;
+    color: #183b45;
+    min-height: 100vh;
+}
+
+header, footer {
+    background: #ffffff;
+    padding: 20px 8%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+header h1 {
+    color: #00a6b8;
+    font-size: 28px;
+}
+
+nav a {
+    color: #183b45;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #00a6b8;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #c8f7f7, #e3f8ff);
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: #164b58;
+}
+
+.hero p, .page-heading p, .about-page p {
+    color: #52727b;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.search-box input {
+    width: 350px;
+    padding: 13px;
+    border: 1px solid #b5e5e9;
+    border-radius: 6px;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-box input:focus {
+    border-color: #00b8c8;
+}
+
+button {
+    background: #00b8c8;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: #008f9e;
+}
+
+.section-title {
+    margin: 35px 8% 20px;
+}
+
+.movie-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 25px;
+    padding: 20px 8% 50px;
+}
+
+.movie-card {
+    height: 390px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.movie-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.65s;
+    transform-style: preserve-3d;
+}
+
+.movie-card.is-flipped .movie-card-inner {
+    transform: rotateY(180deg);
+}
+
+.movie-card-face {
+    position: absolute;
+    inset: 0;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 100, 110, 0.08);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.movie-card-front img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.movie-card-face h3 {
+    margin: 12px 8px 5px;
+    font-size: 17px;
+}
+
+.movie-card-face p {
+    color: #66818a;
+    margin: 8px 10px 12px;
+}
+
+.flip-hint {
+    font-size: 12px;
+    color: #00a6b8 !important;
+}
+
+.movie-card-back {
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: linear-gradient(145deg, #ffffff, #e4fbfc);
+}
+
+.movie-card-back h3 {
+    margin-bottom: 12px;
+}
+
+.movie-card-back button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.secondary-button {
+    background: #176b78;
+}
+
+.secondary-button:hover {
+    background: #104e58;
+}
+
+.watchlist-card {
+    background: white;
+    text-align: center;
+    border-radius: 10px;
+    overflow: hidden;
+    padding-bottom: 15px;
+    box-shadow: 0 4px 14px rgba(0, 100, 110, 0.08);
+}
+
+.watchlist-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.watchlist-card h3 {
+    margin: 12px 8px 5px;
+}
+
+.watchlist-card p {
+    color: #66818a;
+    margin-bottom: 12px;
+}
+
+.page-heading, .about-page {
+    text-align: center;
+    padding: 60px 20px 20px;
+}
+
+.about-page {
+    max-width: 750px;
+    margin: auto;
+    padding-bottom: 80px;
+}
+
+.about-page h3 {
+    margin-top: 30px;
+}
+
+.about-page ul {
+    display: inline-block;
+    text-align: left;
+    margin-top: 15px;
+    line-height: 2;
+}
+
+.about-note {
+    margin-top: 30px;
+}
+
+.message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 25px;
+    color: #52727b;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(15, 45, 55, 0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    text-align: center;
+}
+
+.modal-content img {
+    width: 150px;
+    max-height: 225px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: #52727b;
+    line-height: 1.6;
+    margin-top: 10px;
+    text-align: left;
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 25px;
+    padding: 3px 10px;
+}
+
+footer {
+    text-align: center;
+    color: #66818a;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    .search-box input {
+        width: 65%;
+    }
+
+    .movie-container {
+        padding: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+        gap: 15px;
+    }
+
+    .movie-card {
+        height: 350px;
+    }
+
+    .movie-card-front img, .watchlist-card img {
+        height: 235px;
+    }
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineFind | Movie Search</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <header>
+        <h1>CineFind</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="watchlist.html">Watchlist</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Find Your Next Favourite Movie</h2>
+            <p>Search movies, explore their details and save the ones you love.</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search for a movie..." aria-label="Movie name">
+                <button id="searchButton">Search</button>
+            </div>
+        </section>
+
+        <h2 class="section-title">Explore Movies</h2>
+        <div id="movieContainer" class="movie-container"></div>
+    </main>
+
+    <div id="movieModal" class="modal">
+        <div class="modal-content">
+            <button id="closeModal" class="close-button" aria-label="Close">&times;</button>
+            <div id="modalDetails"></div>
+        </div>
+    </div>
+
+    <footer><p>© 2026 CineFind | Made for movie lovers</p></footer>
+    <script src="../JavaScript/app.js"></script>
+</body>
+</html>
